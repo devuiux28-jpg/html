@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northline Goods</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1f2933;
+      background: #f7f4ef;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 7vw;
+      background: #ffffff;
+      border-bottom: 1px solid #e4ded4;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      color: #152238;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+    }
+
+    nav a {
+      color: #425466;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .cart {
+      border: 1px solid #152238;
+      border-radius: 6px;
+      padding: 9px 14px;
+      color: #152238;
+      background: #ffffff;
+    }
+
+    .hero {
+      min-height: 68vh;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 44px;
+      padding: 52px 7vw 44px;
+      background: linear-gradient(115deg, #f7f4ef 0%, #f7f4ef 58%, #dde8df 58%, #dde8df 100%);
+    }
+
+    .hero-copy {
+      max-width: 560px;
+    }
+
+    .eyebrow {
+      color: #6f7d45;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 7vw, 4.8rem);
+      line-height: 0.96;
+      letter-spacing: 0;
+      color: #152238;
+    }
+
+    .hero p {
+      margin: 22px 0 28px;
+      color: #425466;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      max-width: 480px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .button.primary {
+      color: #ffffff;
+      background: #cf5c36;
+    }
+
+    .button.secondary {
+      color: #152238;
+      border: 1px solid #b8afa2;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .hero-image {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 560px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 24px 70px rgba(31, 41, 51, 0.18);
+    }
+
+    .products {
+      padding: 44px 7vw 56px;
+      background: #ffffff;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.55rem, 4vw, 2.25rem);
+      color: #152238;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: #687887;
+      max-width: 420px;
+      line-height: 1.5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .product {
+      border: 1px solid #e4ded4;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fffaf2;
+    }
+
+    .product img {
+      width: 100%;
+      aspect-ratio: 1 / 0.78;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-info {
+      padding: 16px;
+    }
+
+    .product h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: #152238;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #687887;
+      font-size: 0.92rem;
+    }
+
+    .price {
+      color: #cf5c36;
+      font-weight: 800;
+    }
+
+    footer {
+      padding: 20px 7vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #687887;
+      font-size: 0.9rem;
+      background: #f7f4ef;
+    }
+
+    @media (max-width: 820px) {
+      header,
+      footer,
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 38px;
+      }
+
+      .hero-image {
+        max-height: 420px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Northline Goods</div>
+    <nav aria-label="Primary navigation">
+      <a href="#shop">Shop</a>
+      <a href="#featured">Featured</a>
+      <a href="#contact">Contact</a>
+      <a class="cart" href="#cart">Cart</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="shop">
+      <div class="hero-copy">
+        <div class="eyebrow">New season essentials</div>
+        <h1>Modern goods for everyday living.</h1>
+        <p>Simple, durable pieces selected for workdays, weekends, and the quiet rituals in between.</p>
+        <div class="actions">
+          <a class="button primary" href="#featured">Shop collection</a>
+          <a class="button secondary" href="#contact">See details</a>
+        </div>
+      </div>
+      <img
+        class="hero-image"
+        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80"
+        alt="Minimal watch and lifestyle products on a clean surface"
+      />
+    </section>
+
+    <section class="products" id="featured">
+      <div class="section-head">
+        <h2>Featured Picks</h2>
+        <p>Small-batch favorites with clean design, useful details, and fast shipping.</p>
+      </div>
+
+      <div class="grid">
+        <article class="product">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" alt="Red running shoes" />
+          <div class="product-info">
+            <h3>Stride Runner</h3>
+            <div class="meta">
+              <span>Lightweight shoe</span>
+              <span class="price">$84</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="product">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80" alt="Black wireless headphones" />
+          <div class="product-info">
+            <h3>Studio Headphones</h3>
+            <div class="meta">
+              <span>Wireless audio</span>
+              <span class="price">$129</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="product">
+          <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=700&q=80" alt="Smart watch on a wrist" />
+          <div class="product-info">
+            <h3>Everyday Watch</h3>
+            <div class="meta">
+              <span>Daily companion</span>
+              <span class="price">$96</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <span>Northline Goods</span>
+    <span>Free shipping over $75</span>
+  </footer>
+</body>
+</html>
